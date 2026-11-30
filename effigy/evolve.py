@@ -430,7 +430,7 @@ def synthesize_memory(
     protagonist_label: str = "the player",
     narrative_context: str = "",
     call_fn: Any = None,
-    model: str = "claude-haiku-4-5-20251001",
+    model: str = "claude-haiku-5-5",
 ) -> str:
     """Generate a memory synthesis paragraph.
 
