@@ -23,7 +23,7 @@ from effigy.prompt import (
 )
 
 EFFIGY_PATH = Path(__file__).parent / "effigy" / "tests" / "fixtures" / "test_npc.effigy"
-DEFAULT_MODEL = "claude-sonnet-4-6"
+DEFAULT_MODEL = "claude-sonnet-5-5"
 
 
 def _call_llm(system: str, user: str, model: str) -> str:
@@ -43,13 +43,16 @@ def _call_llm(system: str, user: str, model: str) -> str:
         sys.exit(1)
 
     client = anthropic.Anthropic()
-    response = client.messages.create(
+    # Streamed: 21300 (16384 plus 30% for the newer tokenizer, thinking included) is past the
+    # SDK's non-streaming limit. The reply can open with a thinking block, so join the text blocks.
+    with client.messages.stream(
         model=model,
-        max_tokens=16384,
-        system=system,
+        max_tokens=21300,
+        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": user}],
-    )
-    return response.content[0].text
+    ) as stream:
+        response = stream.get_final_message()
+    return "".join(b.text for b in response.content if b.type == "text")
 
 
 def _extract_facts(ast, raw_text: str) -> dict:

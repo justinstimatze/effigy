@@ -31,8 +31,8 @@ from typing import Any
 from effigy.corpus import CharacterSpec, corpus_summary, load_corpus
 from effigy.metrics import estimate_tokens
 
-DEFAULT_MODEL = "claude-sonnet-4-6"
-JUDGE_MODEL = "claude-sonnet-4-6"
+DEFAULT_MODEL = "claude-sonnet-5-5"
+JUDGE_MODEL = "claude-sonnet-5-5"
 RESULTS_DIR = Path.cwd() / "effigy-results"
 
 
@@ -95,6 +95,9 @@ def call_model(
             tools=[],
             permission_mode="bypassPermissions",
             env={"CLAUDECODE": ""},
+            # No user/project/local settings: the caller's hooks and CLAUDE.md would otherwise
+            # load into this session and their output lands in the reply text.
+            setting_sources=[],
         )
         cancel_scope = anyio.CancelScope(deadline=anyio.current_time() + timeout)
         with cancel_scope:
