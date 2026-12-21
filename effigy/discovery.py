@@ -31,8 +31,8 @@ from typing import Any
 from effigy.corpus import CharacterSpec, corpus_summary, load_corpus
 from effigy.metrics import estimate_tokens
 
-DEFAULT_MODEL = "claude-sonnet-5-5"
-JUDGE_MODEL = "claude-sonnet-5-5"
+DEFAULT_MODEL = "claude-sonnet-5-6"
+JUDGE_MODEL = "claude-sonnet-5-6"
 RESULTS_DIR = Path.cwd() / "effigy-results"
 
 
