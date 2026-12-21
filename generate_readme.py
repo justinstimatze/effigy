@@ -23,7 +23,7 @@ from effigy.prompt import (
 )
 
 EFFIGY_PATH = Path(__file__).parent / "effigy" / "tests" / "fixtures" / "test_npc.effigy"
-DEFAULT_MODEL = "claude-sonnet-5-5"
+DEFAULT_MODEL = "claude-sonnet-5-6"
 
 
 def _call_llm(system: str, user: str, model: str) -> str:
